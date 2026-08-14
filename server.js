@@ -14,9 +14,8 @@ const crypto = require('crypto');
 const app = express();
 const PORT = process.env.PORT || 1717;
 
-const ROOT_DIR = __dirname;
-const DATA_FILE = path.join(ROOT_DIR, 'data.json');
-const IMAGES_DIR = path.join(ROOT_DIR, 'assets', 'images');
+const DATA_FILE = path.join(__dirname, 'data.json');
+const IMAGES_DIR = path.join(__dirname, 'assets', 'images');
 const ALLOWED_IMAGE_EXT = new Set(['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg']);
 
 // ---------- Login admin (username/password tetap, tanpa database) ----------
@@ -72,11 +71,11 @@ app.use((req, res, next) => {
 // lingkungan serverless (mis. Vercel) walau static file serving bawaan
 // bermasalah, supaya tidak muncul error "Cannot GET /".
 app.get('/', (req, res) => {
-  res.sendFile(path.join(ROOT_DIR, 'index.html'));
+  res.sendFile(path.join(__dirname, 'index.html'));
 });
 
 // Sajikan seluruh halaman & aset statis (index.html, admin.html, css/, js/, assets/).
-app.use(express.static(ROOT_DIR, { index: 'index.html' }));
+app.use(express.static(__dirname, { index: 'index.html' }));
 
 // ---------- Upload gambar (Multer) ----------
 const storage = multer.diskStorage({
