@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pd-page-title">Detail Proyek — Pramidia Karina</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-main">Karina<span>.</span></span>
+      <span class="logo-sub">Pramidia Karina Putri</span>
+    </a>
+    <div class="nav-right">
+      <div class="lang-switch" id="lang-switch">
+        <button type="button" class="lang-btn" data-lang="id">ID</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="index.html#portfolio" class="cart-badge">
+        <span style="display:flex;align-items:center;gap:8px;">
+          <span data-i18n="pdBackLink">← Kembali ke Portofolio</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main>
+  <div class="wrap pd-wrap">
+
+    <!-- Ditampilkan kalau ?id= di URL tidak cocok dengan proyek manapun. -->
+    <div class="pd-not-found" id="pd-not-found" hidden>
+      <h1 data-i18n="pdNotFoundTitle">Proyek tidak ditemukan</h1>
+      <p data-i18n="pdNotFoundText">Proyek yang kamu cari tidak ada atau sudah dihapus.</p>
+      <a href="index.html#portfolio" class="btn btn-primary" data-i18n="pdBackLink">← Kembali ke Portofolio</a>
+    </div>
+
+    <!-- Ditampilkan setelah data proyek berhasil dimuat & ditemukan. -->
+    <article class="pd-article" id="pd-article" hidden>
+      <div class="pd-hero">
+        <div class="pd-thumb" id="pd-thumb"></div>
+        <div class="pd-gallery-row" id="pd-gallery"></div>
+      </div>
+
+      <div class="pd-body">
+        <span class="company-badge" id="pd-company-badge"></span>
+        <h1 id="pd-title"></h1>
+        <div class="modal-meta">
+          <span class="modal-role" id="pd-role"></span>
+          <span class="modal-period" id="pd-period"></span>
+        </div>
+
+        <div class="modal-section">
+          <h4 data-i18n="modalOverview">Overview</h4>
+          <p id="pd-overview"></p>
+        </div>
+
+        <div class="modal-section" id="pd-keyresults-section">
+          <h4 data-i18n="modalKeyResults">Key Results</h4>
+          <ul id="pd-keyresults"></ul>
+        </div>
+
+        <div class="modal-section" id="pd-deliverables-section">
+          <h4 data-i18n="modalDeliverables">Deliverables</h4>
+          <ul id="pd-deliverables"></ul>
+        </div>
+
+        <div class="modal-section" id="pd-sociallinks-section">
+          <h4 data-i18n="modalSocialLinks">Media Sosial</h4>
+          <div class="modal-social-links" id="pd-social-links"></div>
+        </div>
+
+        <div class="tags" id="pd-tags"></div>
+      </div>
+    </article>
+  </div>
+</main>
+
+<!-- ================================================================
+     LIGHTBOX ZOOM GAMBAR — diaktifkan lewat js/project-detail.js saat
+     gambar banner/galeri proyek diklik.
+     ================================================================ -->
+<div class="lightbox-overlay" id="lightbox-overlay">
+  <button type="button" class="lightbox-close" id="lightbox-close" data-i18n-aria="modalCloseAria" aria-label="Tutup">✕</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" data-i18n-aria="pdCarouselPrev" aria-label="Sebelumnya">‹</button>
+  <img class="lightbox-img" id="lightbox-img" src="" alt="">
+  <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" data-i18n-aria="pdCarouselNext" aria-label="Berikutnya">›</button>
+  <div class="lightbox-counter" id="lightbox-counter"></div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="barcode" id="barcode"></div>
+    <div class="socials" id="footer-social-links">
+      <!-- Diisi otomatis oleh js/project-detail.js dari data.contact.socialLinks -->
+    </div>
+    <p data-i18n="footerText">© 2026 PRAMIDIA KARINA — PORTOFOLIO ECOMMERCE & MARKETING</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/project-detail.js"></script>
+
+</body>
+</html>

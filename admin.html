@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portofolio — Pramidia Karina</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- ================================================================
+     LAYAR LOGIN — ditampilkan default. Disembunyikan & diganti dengan
+     dashboard admin (#admin-app) setelah login berhasil / token
+     tersimpan di localStorage terverifikasi valid ke server.
+     ================================================================ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-main">Karina<span>.</span></span>
+      <span class="logo-sub">Admin Portofolio</span>
+    </div>
+    <h1>Login Admin</h1>
+    <p>Masuk untuk mengelola konten portofolio.</p>
+    <form id="login-form">
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" autocomplete="username" required>
+      </div>
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" autocomplete="current-password" required>
+      </div>
+      <p class="login-error" id="login-error" hidden>Username atau password salah!</p>
+      <button type="submit" id="login-submit-btn" class="btn btn-primary">Login</button>
+    </form>
+  </div>
+</div>
+
+<div id="admin-app" hidden>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo-wrap">
+      <a href="index.html" class="logo">
+        <span class="logo-main">Karina<span>.</span></span>
+        <span class="logo-sub">Pramidia Karina Putri</span>
+      </a>
+      <span class="mono" style="font-size:13px; color:var(--ink-soft);">/admin</span>
+    </div>
+    <div class="nav-right">
+      <a href="index.html" class="cart-badge">← Lihat Portofolio</a>
+      <button type="button" id="btn-logout" class="btn btn-ghost btn-small">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<main class="admin-main">
+  <div class="wrap">
+
+    <div class="admin-intro">
+      <div>
+        <h1>Panel Admin Portofolio</h1>
+        <p>Kelola seluruh isi portofolio dari dashboard ini. Perubahan disimpan lewat server (ke <code>data.json</code>) dan langsung tampil di <strong>index.html</strong>.</p>
+      </div>
+      <div class="admin-toolbar">
+        <button type="button" id="btn-export" class="btn btn-primary btn-small">⬇️ Export JSON</button>
+        <button type="button" id="btn-reset" class="btn btn-ghost btn-small">↺ Reset ke Default</button>
+      </div>
+    </div>
+
+    <div class="admin-notice mono">
+      ✅ Data disimpan permanen di file <strong>data.json</strong> di server (lewat API <code>/api/data</code>) — perubahan langsung berlaku untuk semua orang yang membuka portofolio dari server ini, tidak bergantung browser/device tertentu. Tombol "Export JSON" hanya untuk mengunduh salinan cadangan manual kalau sewaktu-waktu dibutuhkan.
+    </div>
+
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <nav class="admin-nav" id="admin-nav">
+          <button type="button" class="admin-nav-item" data-view="dashboard">📊 Dashboard</button>
+          <button type="button" class="admin-nav-item" data-view="hero">🏠 Hero / Beranda</button>
+          <button type="button" class="admin-nav-item" data-view="about">📝 Tentang Saya</button>
+          <button type="button" class="admin-nav-item" data-view="specialization">🎯 Spesialisasi</button>
+          <button type="button" class="admin-nav-item" data-view="contact">📇 Kontak</button>
+          <button type="button" class="admin-nav-item" data-view="work">💼 Pengalaman Kerja</button>
+          <button type="button" class="admin-nav-item" data-view="portfolio">🗂️ Portofolio Proyek</button>
+          <button type="button" class="admin-nav-item" data-view="certifications">🏅 Sertifikasi</button>
+          <button type="button" class="admin-nav-item" data-view="bootcamps">🎓 Bootcamp & Training</button>
+          <button type="button" class="admin-nav-item" data-view="tools">🛠️ Tools / Skillset</button>
+        </nav>
+      </aside>
+
+      <div class="admin-content">
+
+        <!-- ============================================================
+             DASHBOARD
+             ============================================================ -->
+        <div class="admin-view" id="view-dashboard">
+          <section class="admin-section">
+            <h2>Dashboard</h2>
+            <div class="dashboard-grid">
+              <div class="dashboard-card">
+                <div class="dashboard-card-icon">💼</div>
+                <div class="dashboard-card-value" id="stat-workhistory">0</div>
+                <div class="dashboard-card-label">Pengalaman Kerja</div>
+              </div>
+              <div class="dashboard-card">
+                <div class="dashboard-card-icon">🗂️</div>
+                <div class="dashboard-card-value" id="stat-projects">0</div>
+                <div class="dashboard-card-label">Proyek Portofolio</div>
+              </div>
+              <div class="dashboard-card">
+                <div class="dashboard-card-icon">🏅</div>
+                <div class="dashboard-card-value" id="stat-certifications">0</div>
+                <div class="dashboard-card-label">Sertifikasi</div>
+              </div>
+              <div class="dashboard-card">
+                <div class="dashboard-card-icon">🎓</div>
+                <div class="dashboard-card-value" id="stat-bootcamps">0</div>
+                <div class="dashboard-card-label">Bootcamp & Training</div>
+              </div>
+              <div class="dashboard-card">
+                <div class="dashboard-card-icon">🛠️</div>
+                <div class="dashboard-card-value" id="stat-tools">0</div>
+                <div class="dashboard-card-label">Kategori Tools</div>
+              </div>
+              <div class="dashboard-card">
+                <div class="dashboard-card-icon">📇</div>
+                <div class="dashboard-card-value" id="stat-contact-status">—</div>
+                <div class="dashboard-card-label">Status Kontak</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             HERO / BERANDA
+             ============================================================ -->
+        <div class="admin-view" id="view-hero" hidden>
+          <section class="admin-section" id="section-hero">
+            <h2>Hero / Beranda</h2>
+            <div class="admin-panel">
+              <form id="hero-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="hero-tagbadge-id">Badge Atas <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-tagbadge-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-tagbadge-en">Badge Atas <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-tagbadge-en" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-role-normal-id">Peran (bagian normal) <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-role-normal-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-role-normal-en">Peran (bagian normal) <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-role-normal-en" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-role-highlight-id">Peran (bagian ditandai kuning) <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-role-highlight-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-role-highlight-en">Peran (bagian ditandai kuning) <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-role-highlight-en" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="hero-sub-id">Paragraf Pembuka <span class="lang-tag">ID</span></label>
+                    <textarea id="hero-sub-id" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="hero-sub-en">Paragraf Pembuka <span class="lang-tag">EN</span></label>
+                    <textarea id="hero-sub-en" required></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-cta-primary-id">Tombol Utama <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-cta-primary-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-cta-primary-en">Tombol Utama <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-cta-primary-en" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-cta-secondary-id">Tombol Kedua <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-cta-secondary-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-cta-secondary-en">Tombol Kedua <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-cta-secondary-en" required>
+                  </div>
+                </div>
+
+                <h3 style="margin-top:26px;">3 Badge Melayang (Floaty)</h3>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="hero-floaty-1-icon">Badge 1 — Emoji</label>
+                    <input type="text" id="hero-floaty-1-icon" placeholder="📈" required>
+                  </div>
+                  <div class="form-group"></div>
+                  <div class="form-group">
+                    <label for="hero-floaty-1-id">Badge 1 — Teks <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-floaty-1-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-floaty-1-en">Badge 1 — Teks <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-floaty-1-en" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-floaty-2-icon">Badge 2 — Emoji</label>
+                    <input type="text" id="hero-floaty-2-icon" placeholder="⭐" required>
+                  </div>
+                  <div class="form-group"></div>
+                  <div class="form-group">
+                    <label for="hero-floaty-2-id">Badge 2 — Teks <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-floaty-2-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-floaty-2-en">Badge 2 — Teks <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-floaty-2-en" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-floaty-3-icon">Badge 3 — Emoji</label>
+                    <input type="text" id="hero-floaty-3-icon" placeholder="💬" required>
+                  </div>
+                  <div class="form-group"></div>
+                  <div class="form-group">
+                    <label for="hero-floaty-3-id">Badge 3 — Teks <span class="lang-tag">ID</span></label>
+                    <input type="text" id="hero-floaty-3-id" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="hero-floaty-3-en">Badge 3 — Teks <span class="lang-tag">EN</span></label>
+                    <input type="text" id="hero-floaty-3-en" required>
+                  </div>
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-small">Simpan Hero</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             TENTANG SAYA
+             ============================================================ -->
+        <div class="admin-view" id="view-about" hidden>
+          <section class="admin-section" id="section-about">
+            <h2>Tentang Saya</h2>
+            <div class="admin-panel">
+              <form id="about-form">
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label for="about-p1-id">Bio / Overview — Paragraf 1 <span class="lang-tag">ID</span></label>
+                    <textarea id="about-p1-id" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="about-p1-en">Bio / Overview — Paragraf 1 <span class="lang-tag">EN</span></label>
+                    <textarea id="about-p1-en" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="about-p2-id">Bio / Overview — Paragraf 2 <span class="lang-tag">ID</span></label>
+                    <textarea id="about-p2-id" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="about-p2-en">Bio / Overview — Paragraf 2 <span class="lang-tag">EN</span></label>
+                    <textarea id="about-p2-en" required></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-small">Simpan Tentang Saya</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             SPESIALISASI
+             ============================================================ -->
+        <div class="admin-view" id="view-specialization" hidden>
+          <section class="admin-section" id="section-specialization">
+            <h2>Spesialisasi</h2>
+
+            <div class="admin-panel">
+              <h3>Tambah / Edit Spesialisasi</h3>
+              <form id="spec-form">
+                <input type="hidden" id="spec-edit-id" value="">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="spec-skill-id">Nama Keahlian <span class="lang-tag">ID</span></label>
+                    <input type="text" id="spec-skill-id" placeholder="cth: Marketplace Management" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="spec-skill-en">Nama Keahlian <span class="lang-tag">EN</span></label>
+                    <input type="text" id="spec-skill-en" placeholder="e.g. Marketplace Management" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="spec-level-id">Level <span class="lang-tag">ID</span></label>
+                    <input type="text" id="spec-level-id" placeholder="cth: Mahir" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="spec-level-en">Level <span class="lang-tag">EN</span></label>
+                    <input type="text" id="spec-level-en" placeholder="e.g. Proficient" required>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="spec-submit-btn" class="btn btn-primary btn-small">Tambah Spesialisasi</button>
+                  <button type="button" id="spec-cancel-btn" class="btn btn-ghost btn-small" style="display:none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <h3>Daftar Spesialisasi</h3>
+              <div class="entry-list" id="spec-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             KONTAK
+             ============================================================ -->
+        <div class="admin-view" id="view-contact" hidden>
+          <section class="admin-section" id="section-contact">
+            <h2>Kontak</h2>
+            <div class="admin-panel">
+              <form id="contact-info-form">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="contact-email-input">Email</label>
+                    <input type="text" id="contact-email-input" required>
+                    <div class="icon-upload-inline">
+                      <input type="text" id="contact-icon-email" placeholder="URL ikon kustom (opsional)">
+                      <input type="file" id="contact-icon-email-file" accept="image/*">
+                      <span class="hint" id="contact-icon-email-status">Kosongkan untuk pakai ikon standar ✉️</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-whatsapp-input">WhatsApp</label>
+                    <input type="text" id="contact-whatsapp-input" required>
+                    <div class="icon-upload-inline">
+                      <input type="text" id="contact-icon-whatsapp" placeholder="URL ikon kustom (opsional)">
+                      <input type="file" id="contact-icon-whatsapp-file" accept="image/*">
+                      <span class="hint" id="contact-icon-whatsapp-status">Kosongkan untuk pakai ikon standar 💬</span>
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label for="contact-location-input">Lokasi</label>
+                    <input type="text" id="contact-location-input" required>
+                    <div class="icon-upload-inline">
+                      <input type="text" id="contact-icon-location" placeholder="URL ikon kustom (opsional)">
+                      <input type="file" id="contact-icon-location-file" accept="image/*">
+                      <span class="hint" id="contact-icon-location-status">Kosongkan untuk pakai ikon standar 📍</span>
+                    </div>
+                  </div>
+                  <div class="form-group full">
+                    <label>Link Media Sosial (tampil di footer)</label>
+                    <div class="icon-item-list" id="contact-social-links-rows"></div>
+                    <button type="button" id="contact-social-add-btn" class="btn btn-ghost btn-small" style="margin-top:10px;">+ Tambah Link</button>
+                    <span class="hint">Isi Platform &amp; URL, lalu (opsional) upload logo kustom atau isi URL ikon manual.</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-small">Simpan Kontak</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             PENGALAMAN KERJA
+             ============================================================ -->
+        <div class="admin-view" id="view-work" hidden>
+          <section class="admin-section" id="section-work">
+            <h2>Pengalaman Kerja</h2>
+
+            <div class="admin-panel">
+              <h3>Tambah / Edit Pengalaman Kerja</h3>
+              <form id="work-form">
+                <input type="hidden" id="work-edit-id" value="">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="work-role-id">Posisi <span class="lang-tag">ID</span></label>
+                    <input type="text" id="work-role-id" placeholder="cth: E-commerce Specialist" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="work-role-en">Posisi <span class="lang-tag">EN</span></label>
+                    <input type="text" id="work-role-en" placeholder="e.g. E-commerce Specialist" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="work-company">Perusahaan</label>
+                    <input type="text" id="work-company" placeholder="cth: PT Tanu Inovasi Jaya" required>
+                  </div>
+                  <div class="form-group"></div>
+                  <div class="form-group">
+                    <label for="work-period-id">Periode <span class="lang-tag">ID</span></label>
+                    <input type="text" id="work-period-id" placeholder="cth: 2026 – Sekarang" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="work-period-en">Periode <span class="lang-tag">EN</span></label>
+                    <input type="text" id="work-period-en" placeholder="e.g. 2026 – Present" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="work-description-id">Deskripsi Tanggung Jawab Utama <span class="lang-tag">ID</span></label>
+                    <textarea id="work-description-id" required></textarea>
+                    <span class="hint">Satu poin per baris (diawali "- " opsional) — poin ini yang tampil di kartu (ringkas) & modal detail (lengkap)</span>
+                  </div>
+                  <div class="form-group full">
+                    <label for="work-description-en">Deskripsi Tanggung Jawab Utama <span class="lang-tag">EN</span></label>
+                    <textarea id="work-description-en" required></textarea>
+                    <span class="hint">Satu poin per baris (diawali "- " opsional) — poin ini yang tampil di kartu (ringkas) & modal detail (lengkap)</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="work-submit-btn" class="btn btn-primary btn-small">Tambah Pengalaman</button>
+                  <button type="button" id="work-cancel-btn" class="btn btn-ghost btn-small" style="display:none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <h3>Daftar Pengalaman Kerja</h3>
+              <div class="entry-list" id="work-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             PORTOFOLIO PROYEK
+             ============================================================ -->
+        <div class="admin-view" id="view-portfolio" hidden>
+          <section class="admin-section" id="section-portfolio">
+            <h2>Portofolio Proyek</h2>
+
+            <div class="admin-panel">
+              <h3>Tambah / Edit Proyek</h3>
+              <form id="project-form">
+                <input type="hidden" id="project-edit-id" value="">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="project-title-id">Judul Proyek <span class="lang-tag">ID</span></label>
+                    <input type="text" id="project-title-id" placeholder="cth: Web Ecommerce" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-title-en">Judul Proyek <span class="lang-tag">EN</span></label>
+                    <input type="text" id="project-title-en" placeholder="e.g. E-commerce Website" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-company">Perusahaan / Konteks Proyek</label>
+                    <input type="text" id="project-company" placeholder="Nama Perusahaan / Freelance / Studi" required>
+                  </div>
+                  <div class="form-group"></div>
+                  <div class="form-group">
+                    <label for="project-role-id">Peran / Posisi <span class="lang-tag">ID</span></label>
+                    <input type="text" id="project-role-id" placeholder="cth: E-commerce Specialist">
+                  </div>
+                  <div class="form-group">
+                    <label for="project-role-en">Peran / Posisi <span class="lang-tag">EN</span></label>
+                    <input type="text" id="project-role-en" placeholder="e.g. E-commerce Specialist">
+                  </div>
+                  <div class="form-group">
+                    <label for="project-period-id">Periode (opsional, label di kartu) <span class="lang-tag">ID</span></label>
+                    <input type="text" id="project-period-id" placeholder="cth: 2026 – Sekarang">
+                  </div>
+                  <div class="form-group">
+                    <label for="project-period-en">Periode (opsional, label di kartu) <span class="lang-tag">EN</span></label>
+                    <input type="text" id="project-period-en" placeholder="e.g. 2026 – Present">
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-description-id">Deskripsi Singkat (tampil di kartu) <span class="lang-tag">ID</span></label>
+                    <textarea id="project-description-id" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-description-en">Deskripsi Singkat (tampil di kartu) <span class="lang-tag">EN</span></label>
+                    <textarea id="project-description-en" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-overview-id">Overview (penjelasan mendalam, di halaman detail) <span class="lang-tag">ID</span></label>
+                    <textarea id="project-overview-id" placeholder="Penjelasan lebih lengkap tentang proyek/tugas ini..."></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-overview-en">Overview (penjelasan mendalam, di halaman detail) <span class="lang-tag">EN</span></label>
+                    <textarea id="project-overview-en" placeholder="A more detailed explanation of this project..."></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-keyresults-id">Key Results <span class="lang-tag">ID</span></label>
+                    <textarea id="project-keyresults-id" placeholder="Satu poin pencapaian per baris"></textarea>
+                    <span class="hint">Satu poin per baris (Enter untuk baris baru)</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-keyresults-en">Key Results <span class="lang-tag">EN</span></label>
+                    <textarea id="project-keyresults-en" placeholder="One achievement point per line"></textarea>
+                    <span class="hint">Satu poin per baris (Enter untuk baris baru)</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-deliverables-id">Deliverables <span class="lang-tag">ID</span></label>
+                    <textarea id="project-deliverables-id" placeholder="Satu hasil/keluaran per baris"></textarea>
+                    <span class="hint">Satu poin per baris (Enter untuk baris baru)</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-deliverables-en">Deliverables <span class="lang-tag">EN</span></label>
+                    <textarea id="project-deliverables-en" placeholder="One deliverable per line"></textarea>
+                    <span class="hint">Satu poin per baris (Enter untuk baris baru)</span>
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-tags">Tags</label>
+                    <input type="text" id="project-tags" placeholder="pisahkan dengan koma, cth: Web Development, Marketplace">
+                    <span class="hint">Pisahkan tiap tag dengan koma (,) — dipakai sama untuk kedua bahasa</span>
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-social-links">Link Media Sosial (opsional, cth. untuk proyek Content Creator)</label>
+                    <textarea id="project-social-links" placeholder="Instagram | https://instagram.com/username&#10;TikTok | https://tiktok.com/@username"></textarea>
+                    <span class="hint">Satu link per baris, format: Platform | URL — dipakai sama untuk kedua bahasa, tampil sebagai tombol di kartu & halaman detail</span>
+                  </div>
+                  <div class="form-group">
+                    <label for="project-image-file">Gambar Utama Proyek</label>
+                    <input type="file" id="project-image-file" accept="image/*">
+                    <input type="text" id="project-image" placeholder="URL gambar (terisi otomatis setelah upload) atau assets/images/nama-file.jpg">
+                    <span class="hint" id="project-image-status">Pilih file untuk diunggah ke server (tersimpan di assets/images/), atau isi URL/path secara manual. Kosongkan untuk pakai placeholder warna.</span>
+                  </div>
+                  <div class="form-group full">
+                    <label for="project-gallery">Galeri Gambar Tambahan (opsional, tampil di halaman detail)</label>
+                    <textarea id="project-gallery" placeholder="assets/images/galeri-1.jpg&#10;assets/images/galeri-2.jpg"></textarea>
+                    <span class="hint">Satu URL/path gambar per baris — dipakai sama untuk kedua bahasa</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="project-submit-btn" class="btn btn-primary btn-small">Tambah Proyek</button>
+                  <button type="button" id="project-cancel-btn" class="btn btn-ghost btn-small" style="display:none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <h3>Daftar Proyek</h3>
+              <div class="entry-list" id="project-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             SERTIFIKASI
+             ============================================================ -->
+        <div class="admin-view" id="view-certifications" hidden>
+          <section class="admin-section" id="section-certifications">
+            <h2>Sertifikasi</h2>
+
+            <div class="admin-panel">
+              <h3>Tambah / Edit Sertifikasi</h3>
+              <form id="cert-form">
+                <input type="hidden" id="cert-edit-id" value="">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="cert-name-id">Nama Sertifikat <span class="lang-tag">ID</span></label>
+                    <input type="text" id="cert-name-id" placeholder="cth: Sertifikat Kompetensi Digital Marketing" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cert-name-en">Nama Sertifikat <span class="lang-tag">EN</span></label>
+                    <input type="text" id="cert-name-en" placeholder="e.g. Digital Marketing Competency Certificate" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cert-issuer">Penerbit / Kredensial</label>
+                    <input type="text" id="cert-issuer" placeholder="cth: BNSP / Google / Shopee" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cert-year">Tahun</label>
+                    <input type="text" id="cert-year" placeholder="cth: 2025" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="cert-url">URL Sertifikat (opsional)</label>
+                    <input type="text" id="cert-url" placeholder="https://...">
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="cert-submit-btn" class="btn btn-primary btn-small">Tambah Sertifikat</button>
+                  <button type="button" id="cert-cancel-btn" class="btn btn-ghost btn-small" style="display:none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <h3>Daftar Sertifikasi</h3>
+              <div class="entry-list" id="cert-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             BOOTCAMP & TRAINING
+             ============================================================ -->
+        <div class="admin-view" id="view-bootcamps" hidden>
+          <section class="admin-section" id="section-bootcamps">
+            <h2>Bootcamp & Training</h2>
+
+            <div class="admin-panel">
+              <h3>Tambah / Edit Bootcamp</h3>
+              <form id="bootcamp-form">
+                <input type="hidden" id="bootcamp-edit-id" value="">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="bootcamp-name-id">Nama Program/Bootcamp <span class="lang-tag">ID</span></label>
+                    <input type="text" id="bootcamp-name-id" placeholder="cth: Bootcamp Digital Marketing" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="bootcamp-name-en">Nama Program/Bootcamp <span class="lang-tag">EN</span></label>
+                    <input type="text" id="bootcamp-name-en" placeholder="e.g. Digital Marketing Bootcamp" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="bootcamp-organizer">Penyelenggara</label>
+                    <input type="text" id="bootcamp-organizer" placeholder="cth: PT Jobhun Membangun Indonesia" required>
+                  </div>
+                  <div class="form-group"></div>
+                  <div class="form-group">
+                    <label for="bootcamp-period-id">Periode / Tahun <span class="lang-tag">ID</span></label>
+                    <input type="text" id="bootcamp-period-id" placeholder="cth: 2023 – 2024" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="bootcamp-period-en">Periode / Tahun <span class="lang-tag">EN</span></label>
+                    <input type="text" id="bootcamp-period-en" placeholder="e.g. 2023 – 2024" required>
+                  </div>
+                  <div class="form-group full">
+                    <label for="bootcamp-description-id">Poin Pencapaian / Keterangan <span class="lang-tag">ID</span></label>
+                    <textarea id="bootcamp-description-id" required></textarea>
+                  </div>
+                  <div class="form-group full">
+                    <label for="bootcamp-description-en">Poin Pencapaian / Keterangan <span class="lang-tag">EN</span></label>
+                    <textarea id="bootcamp-description-en" required></textarea>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="bootcamp-submit-btn" class="btn btn-primary btn-small">Tambah Bootcamp</button>
+                  <button type="button" id="bootcamp-cancel-btn" class="btn btn-ghost btn-small" style="display:none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <h3>Daftar Bootcamp & Training</h3>
+              <div class="entry-list" id="bootcamp-list"></div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============================================================
+             TOOLS / SKILLSET
+             ============================================================ -->
+        <div class="admin-view" id="view-tools" hidden>
+          <section class="admin-section" id="section-tools">
+            <h2>Tools / Skillset</h2>
+
+            <div class="admin-panel">
+              <h3>Tambah / Edit Kategori Tools</h3>
+              <form id="tools-form">
+                <input type="hidden" id="tools-edit-id" value="">
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label for="tools-category-id">Kategori <span class="lang-tag">ID</span></label>
+                    <input type="text" id="tools-category-id" placeholder="cth: Marketplace Tools" required>
+                  </div>
+                  <div class="form-group">
+                    <label for="tools-category-en">Kategori <span class="lang-tag">EN</span></label>
+                    <input type="text" id="tools-category-en" placeholder="e.g. Marketplace Tools" required>
+                  </div>
+                  <div class="form-group full">
+                    <label>Daftar Tools</label>
+                    <div class="icon-item-list" id="tools-items-rows"></div>
+                    <button type="button" id="tools-add-item-btn" class="btn btn-ghost btn-small" style="margin-top:10px;">+ Tambah Tool</button>
+                    <span class="hint">Isi nama tool, lalu (opsional) upload logo kustom atau isi ikon emoji/URL manual — dipakai sama untuk kedua bahasa</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" id="tools-submit-btn" class="btn btn-primary btn-small">Tambah Kategori</button>
+                  <button type="button" id="tools-cancel-btn" class="btn btn-ghost btn-small" style="display:none;">Batal Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="admin-panel">
+              <h3>Daftar Kategori Tools</h3>
+              <div class="entry-list" id="tools-list"></div>
+            </div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="barcode" id="barcode"></div>
+    <p>© 2026 PRAMIDIA KARINA — ADMIN PANEL PORTOFOLIO</p>
+  </div>
+</footer>
+
+</div>
+<!-- /#admin-app -->
+
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
+
+</body>
+</html>

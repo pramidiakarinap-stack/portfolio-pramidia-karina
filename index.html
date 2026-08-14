@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pramidia Karina — Ecommerce Specialist & Marketing Enthusiast</title>
+
+<!--
+  ================================================================
+  CARA EDIT WEBSITE INI (untuk yang bukan programmer):
+  1. Jalankan server dulu: `npm install` (sekali saja), lalu `npm start`
+     dari folder proyek ini. Server berjalan di http://localhost:1717.
+  2. Buka http://localhost:1717/admin.html di browser, lalu edit
+     Tentang, Kontak, Pengalaman Kerja, & Portofolio Proyek lewat form —
+     perubahan otomatis tersimpan ke file data.json di server dan
+     langsung tampil di http://localhost:1717 (halaman ini).
+  3. Struktur file:
+     - server.js            -> server Express (static file + API)
+     - data.json             -> data portofolio yang sesungguhnya
+     - index.html             -> struktur halaman ini
+     - admin.html              -> panel admin (dashboard + form CRUD) untuk edit konten
+     - project-detail.html      -> halaman detail 1 proyek portofolio (?id=...)
+     - css/styles.css             -> semua tampilan/warna/tata letak
+     - js/data.js                   -> fetch/simpan data ke API + fallback default
+     - js/i18n.js                     -> kamus teks UI (ID/EN) + helper ganti bahasa
+     - js/main.js                       -> render konten dinamis halaman ini + barcode footer
+     - js/project-detail.js               -> render detail 1 proyek di project-detail.html
+     - js/admin.js                          -> logika dashboard, form CRUD & upload gambar
+  Situs ini dwibahasa (ID/EN) — tombol "ID | EN" di navbar mengganti
+  bahasa tanpa reload, tersimpan di localStorage browser pengunjung.
+  4. Untuk publish online, deploy folder ini (beserta server.js &
+     package.json) ke layanan hosting Node.js seperti Render, Railway,
+     atau VPS — bukan sekadar hosting statis, karena situs ini butuh
+     server Express untuk API data.json & upload gambar.
+  ================================================================
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <span class="logo-main">Karina<span>.</span></span>
+      <span class="logo-sub">Pramidia Karina Putri</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" data-i18n="navAbout">Tentang</a>
+      <a href="#work-history" data-i18n="navWorkHistory">Pengalaman Kerja</a>
+      <a href="#portfolio" data-i18n="navPortfolio">Portofolio</a>
+      <a href="#credentials" data-i18n="navCredentials">Sertifikasi</a>
+      <a href="#tools" data-i18n="navTools">Tools</a>
+    </div>
+    <div class="nav-right">
+      <div class="lang-switch" id="lang-switch">
+        <button type="button" class="lang-btn" data-lang="id">ID</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="#contact" class="nav-contact-cta" data-i18n="navContactCta">Hubungi Saya</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="floaty f1" id="hero-floaty-1"></div>
+    <div class="floaty f2" id="hero-floaty-2"></div>
+    <div class="floaty f3" id="hero-floaty-3"></div>
+
+    <div class="tag-badge"><span class="dot"></span> <span id="hero-tag-badge"></span></div>
+
+    <h1>Pramidia <span class="hi">Karina Putri</span></h1>
+
+    <p class="role"><span id="hero-role-normal"></span> <span class="underline" id="hero-role-highlight"></span></p>
+
+    <p class="sub" id="hero-sub"></p>
+
+    <div class="hero-ctas">
+      <a href="#work-history" class="btn btn-primary" id="hero-cta-primary"></a>
+      <a href="#portfolio" class="btn btn-ghost" id="hero-cta-secondary"></a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-label" data-i18n="aboutSectionLabel">// tentang-saya</div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h2 class="section-title" data-i18n="aboutTitle">Kenalan dulu, yuk.</h2>
+        <div id="about-paragraphs">
+          <!-- Diisi otomatis oleh js/main.js dari data Tentang Saya (bisa diedit lewat admin.html) -->
+        </div>
+      </div>
+      <div class="spec-card">
+        <h3 data-i18n="specTitle">Spesialisasi</h3>
+        <div id="spec-rows">
+          <!-- Diisi otomatis oleh js/main.js dari data Spesialisasi (bisa diedit lewat admin.html) -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     PENGALAMAN KERJA (Work Experience)
+     Grid 3 kolom (responsif), kartu tinggi seragam, deskripsi ringkas
+     (maks. 3 poin) — klik "Lihat Detail →" untuk membuka modal berisi
+     seluruh poin tanggung jawab & pencapaian lengkap.
+     ================================================================ -->
+<section id="work-history">
+  <div class="wrap">
+    <div class="section-label" data-i18n="workHistorySectionLabel">// pengalaman-kerja</div>
+    <h2 class="section-title" data-i18n="workHistoryTitle">Perjalanan karier saya</h2>
+
+    <div class="workexp-grid" id="workexp-grid">
+      <!-- Diisi otomatis oleh js/main.js dari data Pengalaman Kerja (bisa diedit lewat admin.html) -->
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MODAL DETAIL PENGALAMAN KERJA — diisi & ditampilkan otomatis oleh
+     js/main.js saat tombol "Lihat Detail →" di kartu Pengalaman Kerja diklik.
+     ================================================================ -->
+<div class="modal-overlay" id="workexp-modal-overlay">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="workexp-modal-role">
+    <button type="button" class="modal-close" id="workexp-modal-close" data-i18n-aria="modalCloseAria" aria-label="Tutup detail proyek">✕</button>
+    <div class="modal-body">
+      <div class="workexp-modal-icon" id="workexp-modal-icon">💼</div>
+      <h3 id="workexp-modal-role"></h3>
+      <div class="modal-meta">
+        <span class="modal-period" id="workexp-modal-period"></span>
+      </div>
+      <div class="workexp-modal-company" id="workexp-modal-company"></div>
+
+      <div class="modal-section">
+        <h4 data-i18n="workExpModalDescHeading">Tanggung Jawab & Pencapaian</h4>
+        <ul id="workexp-modal-bullets"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================================================================
+     KATALOG PORTOFOLIO PROYEK (Project Showcase)
+     Setiap kartu memiliki badge perusahaan/konteks tempat proyek
+     dikerjakan, dan (opsional) tombol link media sosial.
+     Tips: ganti isi .product-thumb dengan <img class="product-thumb-img"
+     src="assets/images/nama-file.jpg" alt="..."> berisi screenshot/foto
+     proyek asli kamu, atau simpan pakai class thumb-1..thumb-4 sebagai
+     placeholder warna.
+     ================================================================ -->
+<section id="portfolio">
+  <div class="wrap">
+    <div class="section-label" data-i18n="portfolioSectionLabel">// katalog-portofolio-proyek</div>
+    <h2 class="section-title" data-i18n="portfolioTitle">Portofolio Proyek</h2>
+    <div class="portfolio-grid" id="portfolio-grid">
+      <!-- Diisi otomatis oleh js/main.js dari data Portofolio Proyek (bisa diedit lewat admin.html) -->
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     SERTIFIKASI & BOOTCAMP / TRAINING
+     ================================================================ -->
+<section id="credentials">
+  <div class="wrap">
+    <div class="section-label" data-i18n="credentialsSectionLabel">// sertifikasi-training</div>
+    <h2 class="section-title" data-i18n="credentialsTitle">Sertifikasi & Bootcamp</h2>
+
+    <div class="subsection-heading" data-i18n="certSubheading">Sertifikasi</div>
+    <div class="cert-grid" id="certifications-grid">
+      <!-- Diisi otomatis oleh js/main.js dari data Sertifikasi (bisa diedit lewat admin.html) -->
+    </div>
+
+    <div class="subsection-heading" data-i18n="bootcampSubheading">Bootcamp & Training</div>
+    <div class="bootcamp-grid" id="bootcamps-grid">
+      <!-- Diisi otomatis oleh js/main.js dari data Bootcamp & Training (bisa diedit lewat admin.html) -->
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     TOOLS / SKILLSET
+     ================================================================ -->
+<section id="tools">
+  <div class="wrap">
+    <div class="section-label" data-i18n="toolsSectionLabel">// tools-skillset</div>
+    <h2 class="section-title" data-i18n="toolsTitle">Tools & Skillset</h2>
+    <div class="tools-grid" id="tools-grid">
+      <!-- Diisi otomatis oleh js/main.js dari data Tools/Skillset (bisa diedit lewat admin.html) -->
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="checkout">
+      <div class="checkout-inner">
+        <div>
+          <div class="section-label" style="background:rgba(255,255,255,0.08); color:#fff; border-color:rgba(255,255,255,0.3);" data-i18n="contactSectionLabel">// mari terhubung</div>
+          <h2 data-i18n="contactTitle">Siap Berkontribusi untuk Tim Anda</h2>
+          <p class="lead" data-i18n="contactLead">Tertarik untuk merekrut atau mendiskusikan peluang karir di bidang E-commerce & Digital Marketing? Jangan ragu untuk menghubungi saya.</p>
+          <div class="contact-list">
+            <div class="contact-item"><span class="ic" id="contact-ic-email">✉️</span><span id="contact-email">pramidiakarinap@gmail.com</span></div>
+            <div class="contact-item"><span class="ic" id="contact-ic-whatsapp">💬</span><span id="contact-whatsapp">+62 821-3802-5473 (WhatsApp)</span></div>
+            <div class="contact-item"><span class="ic" id="contact-ic-location">📍</span><span id="contact-location">Rungkut, Surabaya</span></div>
+          </div>
+        </div>
+
+        <div class="cart-summary">
+          <h3 data-i18n="contactSummaryTitle">Ringkasan Singkat</h3>
+          <div class="cart-line"><span data-i18n="contactSummaryFocus">Fokus Bidang</span><span>E-commerce & Digital Marketing</span></div>
+          <div class="cart-line"><span data-i18n="contactSummaryStatus">Status</span><span data-i18n="contactSummaryStatusValue">Open to Work</span></div>
+
+          <div class="checkout-form">
+            <a href="https://wa.me/6282138025473?text=Halo%20Karina,%20saya%20tertarik%20untuk%20mendiskusikan%20peluang%20karir%20dan%20berkolaborasi." class="btn btn-primary" target="_blank" rel="noopener noreferrer" data-i18n="contactWhatsappCta">Kirim Pesan via WhatsApp →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="barcode" id="barcode"></div>
+    <div class="socials" id="footer-social-links">
+      <!-- Diisi otomatis oleh js/main.js dari data.contact.socialLinks (bisa diedit lewat admin.html) -->
+    </div>
+    <p data-i18n="footerText">© 2026 PRAMIDIA KARINA — PORTOFOLIO ECOMMERCE & MARKETING</p>
+  </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/main.js"></script>
+
+</body>
+</html>

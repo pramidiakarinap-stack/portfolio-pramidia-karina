@@ -1,0 +1,588 @@
+{
+  "hero": {
+    "tagBadge": {
+      "id": "Portofolio 2024–2026",
+      "en": "Portfolio 2024–2026"
+    },
+    "roleNormal": {
+      "id": "E-commerce Specialist, Content Creator",
+      "en": "E-commerce Specialist, Content Creator"
+    },
+    "roleHighlight": {
+      "id": "& Digital Marketing Enthusiast",
+      "en": "& Digital Marketing Enthusiast"
+    },
+    "sub": {
+      "id": "Berfokus pada pertumbuhan bisnis e-commerce melalui pengembangan toko online, eksekusi kampanye marketplace berbasis data, dan produksi konten kreatif yang terbukti meningkatkan engagement serta penjualan.",
+      "en": "Focused on driving e-commerce growth through online store development, data-driven marketplace campaigns, and creative content production proven to boost engagement and sales."
+    },
+    "floaty": [
+      {
+        "icon": "📈",
+        "id": "+20% Penjualan",
+        "en": "+20% Sales"
+      },
+      {
+        "icon": "⭐",
+        "id": "Rating Toko 4.85",
+        "en": "4.85 Store Rating"
+      },
+      {
+        "icon": "💬",
+        "id": "100% Respons Chat",
+        "en": "100% Chat Response"
+      }
+    ],
+    "ctaPrimary": {
+      "id": "Pengalaman Kerja →",
+      "en": "Work Experience →"
+    },
+    "ctaSecondary": {
+      "id": "Lihat Portofolio",
+      "en": "View Portfolio"
+    }
+  },
+  "about": {
+    "paragraphs": [
+      {
+        "id": "Halo! Saya Karina, seorang E-commerce Specialist yang berdedikasi mengubah data menjadi pertumbuhan bisnis dan ide kreatif menjadi konten yang memikat. Saya percaya setiap marketplace membutuhkan strategi yang berbasis data sekaligus kreatif, dimana angka menjadi penunjuk arah, dan storytelling membangun hubungan dengan audiens.",
+        "en": "Hi! I'm Karina, an E-commerce Specialist passionate about turning data into growth and ideas into engaging content. I believe every marketplace deserves a strategy that's both data-driven and creative, where numbers guide decisions, but storytelling drives connection."
+      },
+      {
+        "id": "Melalui pengelolaan kampanye secara langsung, pembuatan konten yang diperhitungkan dengan matang, serta ketertarikan untuk membangun tools berbasis AI, saya berfokus membantu brand mengoptimalkan kehadiran digital mereka secara efektif dan otentik.",
+        "en": "Through hands-on campaign management, thoughtful content creation, and a growing curiosity for building tools with AI, I aim to help brands grow their online presence in ways that are both effective and authentic."
+      }
+    ]
+  },
+  "contact": {
+    "email": "pramidiakarinap@gmail.com",
+    "whatsapp": "+62 821-3802-5473 (WhatsApp)",
+    "linkedin": "linkedin.com/in/pramidia-karina",
+    "location": "Rungkut, Surabaya"
+  },
+  "workHistory": [
+    {
+      "id": "wh-1",
+      "icon": "💼",
+      "role": {
+        "id": "E-commerce Specialist",
+        "en": "E-commerce Specialist"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "period": {
+        "id": "Maret 2026 – Sekarang",
+        "en": "March 2026 – Present"
+      },
+      "description": {
+        "id": "- Membangun website e-commerce perusahaan (D2C) dari nol menggunakan AI-assisted coding (Claude Code).  \n- Mengelola katalog produk & operasional toko di Shopee, TikTok Shop, dan Lazada.  \n- Mempertahankan tingkat respons chat 99%+ dan rating toko mingguan 4.85.  \n- Merancang & mengeksekusi kampanye mingguan, flash sale, serta voucher promo yang menaikkan penjualan hingga 20%.  \n- Memproduksi 25+ aset konten promosi per bulan (banner, sampul produk, & copywriting).  \n- Mengembangkan Chrome extension internal pakai Claude Code untuk analisis harga kompetitor guna mendukung strategi pricing.",
+        "en": "- Built the company's new D2C e-commerce website from scratch using AI-assisted coding (Claude Code).  \n- Managed product listings and store operations across Shopee, TikTok Shop, and Lazada.  \n- Maintained a 99%+ chat response rate and a 4.85 weekly store rating. \n- Executed weekly campaigns, flash sales, and voucher promotions that increased sales by up to 20%.  \n- Produced 25+ promotional content assets per month (banners, product covers, & copywriting).  \n- Developed a custom Chrome extension for competitor price analysis to guide data-driven pricing strategies."
+      }
+    },
+    {
+      "id": "wh-2",
+      "icon": "🛍️",
+      "role": {
+        "id": "Customer Service & E-commerce Content Specialist",
+        "en": "Customer Service & E-commerce Content Specialist"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "period": {
+        "id": "Januari 2025 – Maret 2026",
+        "en": "January 2025 – March 2026"
+      },
+      "description": {
+        "id": "- Merespons pertanyaan pelanggan melalui chat marketplace dan media sosial, menjaga tingkat respons 100% dalam waktu maksimal 3 jam.\n- Membuat 20+ konten video per bulan untuk TikTok dan Instagram.\n- Mendesain 20+ aset visual per bulan untuk feeds dan banner.\n- Membantu perencanaan kampanye marketplace bulanan dan memandu sesi live saat periode kampanye.",
+        "en": "- Responded to customer inquiries via marketplace chats and social media, maintaining a 100% response rate within a maximum of 3 hours.\n- Produced 20+ video content pieces per month for TikTok and Instagram.\n- Designed 20+ visual assets per month for feeds and banners.\n- Assisted in planning monthly marketplace campaigns and hosted live sessions during campaign periods."
+      }
+    },
+    {
+      "id": "wh-3",
+      "icon": "📱",
+      "role": {
+        "id": "Social Media & Content Specialist",
+        "en": "Social Media & Content Specialist"
+      },
+      "company": "La Sposa Surabaya",
+      "period": {
+        "id": "September 2024 – Januari 2025",
+        "en": "September 2024 – January 2025"
+      },
+      "description": {
+        "id": "- Merencanakan dan membuat konten, termasuk iklan, dengan menerbitkan 6-8 postingan per minggu disertai caption dan visual yang menarik.\n- Merespons komentar, pesan, dan mention, meningkatkan engagement audiens sebesar 20%.\n- Berhasil closing dengan 3+ pelanggan selama periode kerja 4 bulan.",
+        "en": "- Planned and produced content, including ads, publishing 6-8 posts per week with engaging captions and visuals.\n- Responded to comments, messages, and mentions, boosting audience engagement by 20%.\n- Closed deals with 3+ customers during the 4-month work period."
+      }
+    }
+  ],
+  "projects": [
+    {
+      "id": "pr-1",
+      "title": {
+        "id": "Website Ecommerce",
+        "en": "E-commerce Website"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "role": {
+        "id": "E-commerce Specialist",
+        "en": "E-commerce Specialist"
+      },
+      "period": {
+        "id": "Maret 2026 – SEKARANG",
+        "en": "March 2026 – PRESENT"
+      },
+      "description": {
+        "id": "Membangun website e-commerce perusahaan dari nol sebagai kanal penjualan direct-to-consumer, menggunakan AI-assisted coding (Claude Code).",
+        "en": "Building the company's e-commerce website from scratch as a direct-to-consumer sales channel, using AI-assisted coding (Claude Code)."
+      },
+      "overview": {
+        "id": "Merancang dan membangun website e-commerce PT Tanu Inovasi Jaya dari nol sebagai kanal penjualan direct-to-consumer (D2C) baru, menggunakan AI-assisted coding (Claude Code) untuk mempercepat siklus pengembangan secara end-to-end. Website ini dilengkapi sistem manajemen toko yang komprehensif, terintegrasi dengan berbagai layanan pihak ketiga, serta dirancang dengan antarmuka yang intuitif dan responsif untuk mengoptimalkan pengalaman belanja pelanggan.",
+        "en": "Designed and built a new direct-to-consumer (D2C) e-commerce website for PT Tanu Inovasi Jaya from scratch, utilizing AI-assisted coding (Claude Code) to accelerate end-to-end development. The platform features a comprehensive store management system integrated with third-party APIs, built with an intuitive and responsive interface to optimize the customer shopping experience."
+      },
+      "tags": [
+        "Web Development",
+        "AI-Assisted Coding",
+        "UI/UX"
+      ],
+      "keyResults": {
+        "id": [
+          "Dashboard Admin & Manajemen Inventaris: Pengelolaan katalog, opsi impor/ekspor data produk & laporan penjualan secara fleksibel.",
+          "Sistem Promosi & Diskon: Pengaturan voucher promo, diskon produk, dan penawaran khusus secara mandiri.",
+          "Integrasi API & Komunikasi: Integrasi API hitung ongkos kirim otomatis, koneksi WhatsApp direct-checkout, serta fitur Chat Dua Arah untuk respon pelanggan yang cepat."
+        ],
+        "en": [
+          "Admin Dashboard & Inventory Management: Product catalog management, bulk product import, and sales data export.",
+          "Promotions & Discount Engine: Custom voucher setups, product discount management, and special promo rules.",
+          "APIs & Communication Integrations: Automated shipping rate API calculation, WhatsApp direct checkout connection, and a Two-Way Chat feature for real-time customer support."
+        ]
+      },
+      "deliverables": {
+        "id": [
+          "Fitur Hitung Ongkir Otomatis (API Rate Calculator).",
+          "Dashboard Admin Manajemen Stok & Ekspor Sales.",
+          "Fitur Live Chat Dua Arah."
+        ],
+        "en": [
+          "Automated Shipping Rate API Calculator (atau: Integrated Shipping Rate Calculator API)",
+          "Admin Dashboard for Inventory Management & Sales Export",
+          "Two-Way Live Chat Feature"
+        ]
+      },
+      "gallery": [
+        "/assets/images/7f0846d8-b743-4681-b0bc-74f4b5b67901.png",
+        "/assets/images/ce3b3915-bef9-42b9-aee3-88289436b14b.png",
+        "/assets/images/5a67ebaf-d2c3-4426-bab8-ab53eaac3f94.png",
+        "/assets/images/6c00cb2f-91c4-4faf-b007-a218e64d7192.png"
+      ],
+      "imageUrl": "/assets/images/5215550f-d08b-4df6-8ca9-969d2530239f.png"
+    },
+    {
+      "id": "pr-2",
+      "title": {
+        "id": "Shopee, Tokopedia, Lazada Performance",
+        "en": "Shopee, Tokopedia, Lazada Performance"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "role": {
+        "id": "E-commerce Specialist",
+        "en": "E-commerce Specialist"
+      },
+      "period": {
+        "id": "2026 – SEKARANG",
+        "en": "2026 – PRESENT"
+      },
+      "description": {
+        "id": "Merancang & menjalankan kampanye mingguan di Shopee, Tokopedia, dan Lazada untuk mendorong performa penjualan marketplace.",
+        "en": "Planning & running weekly campaigns on Shopee, Tokopedia, and Lazada to drive marketplace sales performance."
+      },
+      "overview": {
+        "id": "Mengelola performa toko & kampanye penjualan di tiga marketplace utama — Shopee, Tokopedia, dan Lazada — mulai dari perencanaan flash sale, voucher promo, hingga optimasi katalog produk. Kampanye mingguan dirancang berdasarkan data penjualan periode sebelumnya untuk memaksimalkan konversi.",
+        "en": "Managing store performance & sales campaigns across three major marketplaces — Shopee, Tokopedia, and Lazada — from planning flash sales and promo vouchers to optimizing the product catalog. Weekly campaigns are designed based on prior period sales data to maximize conversion."
+      },
+      "tags": [
+        "Campaign Management",
+        "Marketplace",
+        "Performance Optimization",
+        "Design Graphics"
+      ],
+      "keyResults": {
+        "id": [
+          "Menaikkan penjualan hingga 20% dibanding periode non-kampanye",
+          "Menjaga rating toko di angka 4.85",
+          "Mempertahankan response rate chat 100%"
+        ],
+        "en": [
+          "Increased sales by up to 20% compared to non-campaign periods",
+          "Maintained a store rating of 4.85",
+          "Sustained a 100% chat response rate"
+        ]
+      },
+      "deliverables": {
+        "id": [
+          "Kalender kampanye mingguan lintas 3 marketplace",
+          "25+ materi promosi per bulan (banner, cover produk, copywriting)",
+          "Laporan performa & rekomendasi optimasi katalog"
+        ],
+        "en": [
+          "Weekly campaign calendar across 3 marketplaces",
+          "25+ promotional materials per month (banners, product covers, copywriting)",
+          "Performance reports & catalog optimization recommendations"
+        ]
+      },
+      "gallery": [],
+      "imageUrl": "/assets/images/1e9e2cac-65ef-4ba3-a7ac-a5c73d88c433.png"
+    },
+    {
+      "id": "pr-3",
+      "title": {
+        "id": "Ecommerce Content Promotion",
+        "en": "E-commerce Content Promotion"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "role": {
+        "id": "Customer Service & E-commerce Specialist",
+        "en": "Customer Service & E-commerce Specialist"
+      },
+      "period": {
+        "id": "2025 – 2026",
+        "en": "2025 – 2026"
+      },
+      "description": {
+        "id": "Memproduksi konten promosi & menjaga customer engagement untuk mendukung penjualan e-commerce.",
+        "en": "Producing promotional content & maintaining customer engagement to support e-commerce sales."
+      },
+      "overview": {
+        "id": "Bertanggung jawab atas produksi konten promosi e-commerce (TikTok/Instagram & Banner Marketplace) sekaligus menjaga kualitas layanan pelanggan lewat chat, sebagai dua sisi yang saling mendukung untuk meningkatkan konversi dan kepuasan pembeli.",
+        "en": "Responsible for producing e-commerce promotional content (TikTok/Instagram & Marketplace Banners) while also maintaining service quality through chat support — two sides that reinforce each other to improve conversion and buyer satisfaction."
+      },
+      "tags": [
+        "Content Production",
+        "Marketing Content"
+      ],
+      "keyResults": {
+        "id": [],
+        "en": []
+      },
+      "deliverables": {
+        "id": [
+          "Aset visual promosi (banner, cover produk)",
+          "Perencanaan kampanye marketplace bulanan"
+        ],
+        "en": [
+          "Promotional visual assets (banners, product covers)",
+          "Monthly marketplace campaign planning"
+        ]
+      },
+      "gallery": [
+        "/assets/images/a780ba17-e2f5-414b-b397-fa08cad1b674.png",
+        "/assets/images/f0cd4158-f39f-44e0-8192-a04ec5d0bc36.png"
+      ],
+      "imageUrl": "/assets/images/9d4d6659-c945-4c04-bb85-7605e3d9227f.png"
+    },
+    {
+      "id": "pr-4",
+      "title": {
+        "id": "Brand Development & Visual Identity",
+        "en": "Brand Development & Visual Identity"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "role": {
+        "id": "Customer Service & E-commerce Content Marketing",
+        "en": "Customer Service & E-commerce Content Marketing"
+      },
+      "period": {
+        "id": "2025-2026",
+        "en": "2025-2026"
+      },
+      "description": {
+        "id": "Merancang identitas merek dari nol mulai dari penamaan brand, logo, desain kemasan, hingga banner toko marketplace, untuk membangun citra bisnis yang profesional, konsisten, dan tepercaya di pasar e-commerce.",
+        "en": "Building a complete brand identity from scratch, including brand naming, logo, packaging design, and marketplace store banners, to create a professional, consistent, and trustworthy e-commerce presence."
+      },
+      "overview": {
+        "id": "Merancang identitas merek (brand identity) secara menyeluruh dari nol untuk membangun citra bisnis yang kuat, tepercaya, dan relevan di pasar e-commerce. Proyek ini mencakup perumusan nama brand yang unik, perancangan desain logo utama, pembuatan desain kemasan produk (packaging), hingga dekorasi banner toko marketplace untuk menciptakan pengalaman visual yang konsisten di semua titik sentuh (touchpoints) konsumen.",
+        "en": "Developed a complete brand identity from the ground up to establish a strong, trustworthy, and market-relevant presence in the e-commerce landscape. This project encompassed strategic brand naming, primary logo design, product packaging artwork, and marketplace store banners to deliver a cohesive visual experience across all customer touchpoints."
+      },
+      "tags": [
+        "Brand Identity",
+        "Brand Naming",
+        "Logo Design",
+        "Packaging Design",
+        "Marketplace Banners",
+        "Visual Branding",
+        "E-commerce Branding"
+      ],
+      "keyResults": {
+        "id": [
+          "Konsistensi Visual Brand: Menciptakan tampilan identitas visual yang seragam dan profesional di seluruh platform digital maupun cetak.",
+          "Meningkatkan Kepercayaan Konsumen: Tampilan toko dan kemasan yang terkonsep secara profesional berhasil meningkatkan kredibilitas brand di mata calon pembeli e-commerce.",
+          "Mempermudah Produksi Aset: Tersedianya aset logo dan banner yang terstruktur mempermudah dan mempercepat proses produksi materi promosi berikutnya."
+        ],
+        "en": [
+          "Brand Visual Consistency: Established a unified and professional visual identity across all digital and physical touchpoints.",
+          "Enhanced Customer Trust: A cohesive brand layout and packaging design elevated brand credibility among marketplace buyers.",
+          "Streamlined Asset Production: Structured design assets simplified and accelerated the production of future marketing materials."
+        ]
+      },
+      "deliverables": {
+        "id": [
+          "Penamaan Brand (Brand Naming): Perumusan nama brand yang unik, mudah diingat, dan selaras dengan target audiens.",
+          "Desain Logo & Identitas Visual: Perancangan logo utama, variasi ikon, serta penentuan palet warna dan tipografi merek.",
+          "Desain Kemasan Products (Packaging & Label): Pembuatan desain kemasan dan label produk yang menarik untuk memperkuat unboxing experience dan nilai jual produk.",
+          "Banner & Dekorasi Toko Marketplace: Perancangan set banner promosi untuk Shopee, Tokopedia, dan Lazada guna memperkuat tampilan toko online yang profesional."
+        ],
+        "en": [
+          "Brand Naming Strategy: Formulating a unique, memorable, and market-aligned brand name.",
+          "Logo & Visual Identity Design: Designing the primary logo, icon variations, color palette, and typography rules.",
+          "Packaging & Label Design: Crafting appealing packaging and product labels to elevate the unboxing experience and brand value.",
+          "Marketplace Store Banners: Designing custom promotional banner sets for Shopee, Tokopedia, and Lazada to maintain a professional store layout."
+        ]
+      },
+      "gallery": [
+        "/assets/images/ff3ac7c8-b7e0-431b-9bf4-7203ff432c3c.png",
+        "/assets/images/9bdaba25-dd74-4ca0-9c60-258d746c7e4a.png",
+        "/assets/images/29c02ccf-9116-4c6c-8609-b6b4b70a9bbb.png",
+        "/assets/images/8b27d9c2-27d5-4804-8eed-f316517615c7.png"
+      ],
+      "imageUrl": "/assets/images/a10b1a4f-e15b-45d7-8686-a60e474e94c2.png"
+    },
+    {
+      "id": "pr-5",
+      "title": {
+        "id": "Content Creator",
+        "en": "Content Creator"
+      },
+      "company": "PT Tanu Inovasi Jaya",
+      "role": {
+        "id": "Customer Service & E-commerce Content Marketing",
+        "en": "Customer Service & E-commerce Content Marketing"
+      },
+      "period": {
+        "id": "2025-2026",
+        "en": "2025-2026"
+      },
+      "description": {
+        "id": "Merencanakan & memproduksi konten media sosial (termasuk iklan) untuk menaikkan engagement dan penjualan.",
+        "en": "Planning & producing social media content (including ads) to increase engagement and sales."
+      },
+      "overview": {
+        "id": "Merencanakan dan memproduksi konten media sosial secara rutin, termasuk materi iklan, untuk membangun engagement audiens dan mendukung peningkatan penjualan.",
+        "en": "Planned and produced social media content on a regular basis, including ad materials, to build audience engagement and increase sales."
+      },
+      "tags": [
+        "Social Media",
+        "Ads",
+        "Content Production"
+      ],
+      "keyResults": {
+        "id": [
+          "4-5 video post per minggu",
+          "Menaikkan engagement audiens sebesar 20%"
+        ],
+        "en": [
+          "4-5 video post per week",
+          "Increased audience engagement by 20%"
+        ]
+      },
+      "deliverables": {
+        "id": [
+          "Konten feed & story media sosial",
+          "Materi iklan (ads creative)",
+          "Kalender konten mingguan"
+        ],
+        "en": [
+          "Social media feed & story content",
+          "Ad creative materials",
+          "Weekly content calendar"
+        ]
+      },
+      "gallery": [
+        "/assets/images/ea8a8043-6717-4458-abf8-565104266b3f.png",
+        "/assets/images/59829d95-53bf-418e-87fa-529a62a3bebb.png",
+        "/assets/images/8b009a26-4b61-42a5-9413-3bdae677fe5b.png"
+      ],
+      "imageUrl": "/assets/images/d57fddff-4e8d-4902-9cd2-b8a34e80575c.png"
+    },
+    {
+      "id": "pr-6",
+      "title": {
+        "id": "Instagram Feeds Design",
+        "en": "Instagram Feeds Design"
+      },
+      "company": "University Project",
+      "role": {
+        "id": "Komunikasi dan Informasi",
+        "en": "Information and Communication"
+      },
+      "period": {
+        "id": "2020-2024",
+        "en": "2020-2024"
+      },
+      "description": {
+        "id": "Menata estetika & konsistensi visual grid Instagram sebagai bagian dari strategi konten media sosial.",
+        "en": "Curating the aesthetics & visual consistency of the Instagram grid as part of the social media content strategy."
+      },
+      "overview": {
+        "id": "",
+        "en": ""
+      },
+      "tags": [
+        "Instagram",
+        "Visual Design",
+        "Social Media"
+      ],
+      "keyResults": {
+        "id": [],
+        "en": []
+      },
+      "deliverables": {
+        "id": [
+          "Grid/layout feed Instagram",
+          "Template konten visual"
+        ],
+        "en": [
+          "Instagram feed grid/layout",
+          "Visual content templates"
+        ]
+      },
+      "gallery": [
+        "/assets/images/99ce4a9e-c145-44f2-9d6d-a4e67347cf6b.png",
+        "/assets/images/0b2990d3-222f-4707-b395-a64b4eace354.png",
+        "/assets/images/6ab742c5-37fe-4505-b12d-1d66615b3d6d.png"
+      ],
+      "imageUrl": "/assets/images/6f44dab2-daa1-4c28-8e78-b2637ebee275.png"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "cert-msr6pmsjtktvu",
+      "name": {
+        "id": "Sertifkat Bahasa Inggris TOEFL ITP",
+        "en": "Certificate of English Language TOEFL ITP"
+      },
+      "issuer": "TOEFL ITP",
+      "year": "2025",
+      "url": "https://drive.google.com/file/d/1vAeczneokf_ne1F8QzOIVPcmRXtx0kkl/view?usp=sharing"
+    },
+    {
+      "id": "cert-msr6flt7d9zfb",
+      "name": {
+        "id": "Sertifikasi Profesi Editor Buku Penyunting Naskah",
+        "en": "Certificate of Competence Book Editor Copy Editing"
+      },
+      "issuer": "BNSP",
+      "year": "2024",
+      "url": "https://drive.google.com/file/d/1qIXM1WEiVpWWpjUbNGDEGI3_CD9zuEZl/view?usp=sharing"
+    }
+  ],
+  "bootcamps": [
+    {
+      "id": "bc-msr6t57t0bzqh",
+      "name": {
+        "id": "Jobhun Marketing Squad 2",
+        "en": "Jobhun Marketing Squad 2"
+      },
+      "organizer": "PT Jobhun Membangun Indonesia",
+      "period": {
+        "id": "2025",
+        "en": "2025"
+      },
+      "description": {
+        "id": "Membantu akuisisi pengguna baru untuk website Jobhun.\nBerkontribusi dalam perencanaan marketing untuk layanan Jobhun.\nBerhasil membantu akuisisi lebih dari 100 pengguna baru untuk Jobhun selama program berlangsung.",
+        "en": "Assisted in acquiring new users for Jobhun Website.\nContributed to the marketing planning of Jobhun services.\nSuccessfully helped acquire more than 100 new users for Jobhun during periods."
+      }
+    },
+    {
+      "id": "bc-msr6s07h3podv",
+      "name": {
+        "id": "Digital Marketing Fullstack Intensive Bootcamp",
+        "en": "Digital Marketing Fullstack Intensive Bootcamp"
+      },
+      "organizer": "MySkill.id",
+      "period": {
+        "id": "2024",
+        "en": "2024"
+      },
+      "description": {
+        "id": "Memahami dasar-dasar digital marketing, seperti SEO, SEM, media sosial, dan email marketing.\nMempelajari cara mengidentifikasi target audiens, membuat customer persona, dan merancang strategi marketing yang efektif.\nMemanfaatkan data analytics untuk mengukur performa kampanye digital marketing.",
+        "en": "Understanding the basics of digital marketing, such as SEO, SEM, social media, and email marketing.\nLearning how to identify target audiences, create customer personas, and design effective marketing strategies.\nUtilizing data analytics to measure the performance of digital marketing campaigns."
+      }
+    },
+    {
+      "id": "bc-1",
+      "name": {
+        "id": "Studi Independen Bersertifikat (MSIB) — UX Writer",
+        "en": "Certified Independent Study (MSIB) — UX Writer"
+      },
+      "organizer": "PT Jobhun Membangun Indonesia (Program Kampus Merdeka)",
+      "period": {
+        "id": "2023",
+        "en": "2023"
+      },
+      "description": {
+        "id": "Mengembangkan pemahaman tentang UX writing, copywriting, dan pentingnya bahasa dalam pengalaman user.\nMembuat proyek UX writing untuk antarmuka aplikasi.\nMeraih pengakuan sebagai salah satu proyek terbaik selama program.",
+        "en": "Developed an understanding of UX writing, copywriting, and the importance of language in user experience.\nCreated UX writing projects for application interfaces.\nAchieved recognition as one of the best projects during the program."
+      }
+    }
+  ],
+  "tools": [
+    {
+      "id": "tc-msr6yml5tcjjl",
+      "category": {
+        "id": "Administration Tools",
+        "en": "Administration Tools"
+      },
+      "items": [
+        "Microsoft Office",
+        "Google Workspace"
+      ]
+    },
+    {
+      "id": "tc-msr6xsibtsnva",
+      "category": {
+        "id": "Business System Tools",
+        "en": "Business System Tools"
+      },
+      "items": [
+        "Accurate Online",
+        "Omnichannel Bigseller",
+        "ERP Internal System"
+      ]
+    },
+    {
+      "id": "tc-msr6x0p9lb3er",
+      "category": {
+        "id": "Creative Tools",
+        "en": "Creative Tools"
+      },
+      "items": [
+        "Canva",
+        "Adobe",
+        "Photoshop",
+        "CapCut"
+      ]
+    },
+    {
+      "id": "tc-1",
+      "category": {
+        "id": "Marketplace Tools",
+        "en": "Marketplace Tools"
+      },
+      "items": [
+        "Shopee Seller Center",
+        "TikTok Shop by Tokopedia Seller Center",
+        "Lazada Seller Center"
+      ]
+    },
+    {
+      "id": "tc-2",
+      "category": {
+        "id": "AI & Web Dev Tools",
+        "en": "AI & Web Dev Tools"
+      },
+      "items": [
+        "Claude Code (AI-Assisted Coding)",
+        "Chrome Extension Development",
+        "Visual Studio Code",
+        "Supabase"
+      ]
+    }
+  ]
+}
