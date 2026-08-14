@@ -68,6 +68,13 @@ app.use((req, res, next) => {
   next();
 });
 
+// Rute eksplisit untuk "/" — memastikan index.html selalu terkirim di
+// lingkungan serverless (mis. Vercel) walau static file serving bawaan
+// bermasalah, supaya tidak muncul error "Cannot GET /".
+app.get('/', (req, res) => {
+  res.sendFile(path.join(ROOT_DIR, 'index.html'));
+});
+
 // Sajikan seluruh halaman & aset statis (index.html, admin.html, css/, js/, assets/).
 app.use(express.static(ROOT_DIR, { index: 'index.html' }));
 
@@ -152,6 +159,13 @@ app.post('/api/upload', requireAuth, (req, res) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server portofolio berjalan di http://localhost:${PORT}`);
-});
+// app.listen() cuma dijalankan saat server.js dieksekusi langsung (mis.
+// `node server.js` / `npm start` lokal) — bukan saat di-require sebagai
+// serverless function handler oleh Vercel (@vercel/node).
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server portofolio berjalan di http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
