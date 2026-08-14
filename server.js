@@ -74,6 +74,12 @@ app.get('/', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// Rute clean URL untuk panel admin — bisa diakses lewat /admin (tanpa
+// ekstensi .html), tetap melayani admin.html yang sama.
+app.get('/admin', (req, res) => {
+  res.sendFile(path.join(__dirname, 'admin.html'));
+});
+
 // Sajikan seluruh halaman & aset statis (index.html, admin.html, css/, js/, assets/).
 app.use(express.static(__dirname, { index: 'index.html' }));
 
